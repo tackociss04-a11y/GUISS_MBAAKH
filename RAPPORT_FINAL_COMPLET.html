@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { margin: 2cm 2.5cm; }
+  body {
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.6;
+    color: #1a1a1a;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 22pt;
+    color: #C2185B;
+    text-align: center;
+    border-bottom: 3px solid #C2185B;
+    padding-bottom: 10px;
+    margin-bottom: 6px;
+  }
+  h2 {
+    font-size: 15pt;
+    color: #C2185B;
+    border-left: 5px solid #C2185B;
+    padding-left: 10px;
+    margin-top: 30px;
+  }
+  h3 {
+    font-size: 13pt;
+    color: #880E4F;
+    margin-top: 20px;
+  }
+  h4 {
+    font-size: 11pt;
+    color: #AD1457;
+    font-weight: bold;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 16px 0;
+    font-size: 10pt;
+  }
+  th {
+    background-color: #FCE4EC;
+    color: #880E4F;
+    font-weight: bold;
+    padding: 8px 10px;
+    border: 1px solid #F48FB1;
+    text-align: left;
+  }
+  td {
+    padding: 6px 10px;
+    border: 1px solid #EECDD9;
+  }
+  tr:nth-child(even) td { background-color: #FFF8FB; }
+  pre {
+    background-color: #F5F5F5;
+    border: 1px solid #ddd;
+    border-left: 4px solid #C2185B;
+    padding: 12px 14px;
+    overflow-x: auto;
+    font-size: 9pt;
+    border-radius: 4px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  code {
+    background-color: #FFF0F3;
+    color: #B71C1C;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 9.5pt;
+  }
+  pre code {
+    background: none;
+    color: #333;
+    padding: 0;
+  }
+  blockquote {
+    border-left: 4px solid #F48FB1;
+    margin: 0;
+    padding-left: 16px;
+    color: #555;
+    font-style: italic;
+  }
+  hr {
+    border: none;
+    border-top: 2px solid #FCE4EC;
+    margin: 24px 0;
+  }
+  img {
+    max-width: 100%;
+    border: 1px solid #eee;
+    border-radius: 4px;
+  }
+  div[align=center] {
+    text-align: center;
+    background: #FFF0F5;
+    border: 1px solid #F8BBD9;
+    border-radius: 6px;
+    padding: 16px;
+    margin: 10px 0 20px 0;
+  }
+  ul, ol { margin: 8px 0; padding-left: 24px; }
+  li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<h1 id="guiss-mbaakh">GUISS MBAAKH</h1>
+<h2 id="application-mobile-de-suivi-du-cycle-menstruel">Application Mobile de Suivi du Cycle Menstruel</h2>
+<hr />
+<div align="center">
+
+**Formation :** Masters SI/SR — Développement Mobile
+**Date de remise :** 4 juin 2026
+**Email :** cisstacko@gmail.com
+**Version application :** 1.0.0+1
+
+</div>
+
+<hr />
+<h2 id="table-des-matieres">TABLE DES MATIÈRES</h2>
+<p>CHAPITRE 1 : INTRODUCTION ........................................................... 3<br />
+- 1.1 Contexte et Problématique .................................................. 3<br />
+- 1.2 Objectifs du projet .............................................................. 4<br />
+- 1.3 Présentation générale de l'application ................................. 5</p>
+<p>CHAPITRE 2 : ÉTUDE DU CADRE DE TRAVAIL ................................ 6<br />
+- 2.1 Étude de l'existant .............................................................. 6<br />
+- 2.2 Présentation de la plateforme GUISS MBAAKH ................... 7</p>
+<p>CHAPITRE 3 : ANALYSE ET CONCEPTION ..................................... 10<br />
+- 3.1 Analyse des besoins .......................................................... 10<br />
+  - 3.1.1 Spécification des besoins ........................................... 10<br />
+    - 3.1.1.1 Besoins fonctionnels ............................................ 10<br />
+    - 3.1.1.2 Besoins non fonctionnels ...................................... 11<br />
+  - 3.1.2 Modélisation ................................................................ 11<br />
+- 3.2 Conception du système ...................................................... 12<br />
+  - 3.2.1 Diagrammes de cas d'utilisation (Use Case) ............... 12<br />
+  - 3.2.2 Diagrammes de séquences .......................................... 14<br />
+  - 3.2.3 Diagramme de classes ................................................ 16</p>
+<p>CHAPITRE 4 : TECHNOLOGIES, LANGAGES, IMPLÉMENTATION ET TESTS ... 18<br />
+- 4.1 Outils utilisés .................................................................... 18<br />
+- 4.2 Choix technologiques ........................................................ 20<br />
+- 4.3 Implémentation .................................................................. 25<br />
+- 4.4 Tests et validation ............................................................. 30</p>
+<p>CONCLUSION ET PERSPECTIVES .................................................... 34</p>
+<hr />
+<h2 id="chapitre-1-introduction">CHAPITRE 1 : INTRODUCTION</h2>
+<h3 id="11-contexte-et-problematique">1.1 Contexte et Problématique</h3>
+<p>La santé féminine, et plus particulièrement le suivi du cycle menstruel, est un domaine qui souffre d'un manque d'outils numériques adaptés, accessibles et respectueux de la vie privée dans le contexte ouest-africain.</p>
+<p>Les applications existantes sur le marché présentent plusieurs lacunes majeures :</p>
+<ul>
+<li>Elles sont majoritairement disponibles <strong>en anglais uniquement</strong>, créant une barrière linguistique pour de nombreuses utilisatrices francophones</li>
+<li>Elles requièrent une <strong>connexion Internet permanente</strong> et synchronisent les données sur des serveurs distants</li>
+<li>Elles collectent des <strong>données personnelles sensibles</strong> sans transparence sur leur utilisation</li>
+<li>Elles proposent des interfaces complexes, peu adaptées aux <strong>usages mobiles africains</strong></li>
+<li>Elles ne tiennent pas compte du <strong>contexte socioculturel</strong> d'Afrique de l'Ouest, notamment en matière de discrétion</li>
+</ul>
+<p>Cette situation crée un vide important : des millions de femmes ne disposent pas d'un outil numérique simple, sécurisé et culturellement adapté pour suivre leur santé menstruelle.</p>
+<p>À cela s'ajoute une problématique de <strong>confidentialité</strong> : dans un environnement où le téléphone peut être partagé ou visible, les données de santé intimes ne doivent pas être exposées.</p>
+<h3 id="12-objectifs-du-projet">1.2 Objectifs du projet</h3>
+<p><strong>GUISS MBAAKH</strong> — expression wolof signifiant <strong>« prendre soin de soi »</strong> — est une application mobile développée pour répondre directement à cette problématique. Le projet poursuit plusieurs objectifs :</p>
+<p><strong>Objectif principal :</strong><br />
+Offrir à chaque utilisatrice un outil 100 % local, en français, pour suivre son cycle menstruel de façon simple, bienveillante et confidentielle.</p>
+<p><strong>Objectifs spécifiques :</strong></p>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Objectif</th>
+<th>Indicateur de réussite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Enregistrer et suivre le cycle menstruel</td>
+<td>Saisie des dates de début/fin des règles</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Prédire automatiquement les prochaines règles</td>
+<td>Algorithme de moyenne glissante sur 4 cycles</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Comprendre les 4 phases du cycle</td>
+<td>Affichage de la phase active avec description</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Recevoir des conseils personnalisés</td>
+<td>40+ conseils filtrés par phase (nutrition, sport, douleur)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Visualiser les statistiques historiques</td>
+<td>Graphiques des 6 derniers cycles</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Protéger les données par code PIN</td>
+<td>Verrouillage à 4 chiffres avec animation shake</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Recevoir des rappels discrets</td>
+<td>Notifications locales paramétrables avec mode discret</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Fonctionner sans connexion Internet</td>
+<td>Architecture 100 % locale (Hive, notifications locales)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-presentation-generale-de-lapplication">1.3 Présentation générale de l'application</h3>
+<p>GUISS MBAAKH est une application mobile <strong>Flutter</strong> destinée aux femmes souhaitant suivre leur santé menstruelle de manière autonome et confidentielle.</p>
+<p><strong>Identité du projet :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Caractéristique</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nom</td>
+<td>GUISS MBAAKH</td>
+</tr>
+<tr>
+<td>Package</td>
+<td><code>guiss_mbaakh</code></td>
+</tr>
+<tr>
+<td>Version</td>
+<td>1.0.0+1</td>
+</tr>
+<tr>
+<td>Plateforme</td>
+<td>Android (iOS compatible)</td>
+</tr>
+<tr>
+<td>Langue</td>
+<td>Français (fr_FR)</td>
+</tr>
+<tr>
+<td>Données</td>
+<td>100 % locales (aucun serveur)</td>
+</tr>
+<tr>
+<td>Connexion</td>
+<td>Non requise</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Navigation principale :</strong></p>
+<p>L'application est organisée en 4 onglets accessibles en permanence depuis la barre de navigation inférieure :</p>
+<table>
+<thead>
+<tr>
+<th>Onglet</th>
+<th>Fonction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accueil</td>
+<td>Phase du cycle en cours, actions d'enregistrement</td>
+</tr>
+<tr>
+<td>Calendrier</td>
+<td>Visualisation historique et prédictions futures</td>
+</tr>
+<tr>
+<td>Conseils</td>
+<td>Recommandations personnalisées selon la phase</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td>Configuration complète (cycle, notifications, sécurité)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="chapitre-2-etude-du-cadre-de-travail">CHAPITRE 2 : ÉTUDE DU CADRE DE TRAVAIL</h2>
+<h3 id="21-etude-de-lexistant">2.1 Étude de l'existant</h3>
+<p>Avant de concevoir GUISS MBAAKH, une analyse comparative des solutions existantes a été réalisée afin d'identifier les forces, faiblesses et opportunités du marché.</p>
+<h4 id="211-applications-existantes-analysees">2.1.1 Applications existantes analysées</h4>
+<p><strong>Clue (BioWink GmbH)</strong><br />
+- Points forts : interface moderne, données scientifiques<br />
+- Faiblesses : anglais uniquement, données cloud obligatoires, abonnement premium pour certaines fonctionnalités</p>
+<p><strong>Flo Health</strong><br />
+- Points forts : popularité, prédictions IA<br />
+- Faiblesses : collecte massive de données, connexion obligatoire, interface complexe, controversy sur la confidentialité des données</p>
+<p><strong>Period Tracker (GP International)</strong><br />
+- Points forts : simple d'utilisation<br />
+- Faiblesses : publicités intrusives, données partagées avec des tiers, pas de version française complète</p>
+<p><strong>Maya (Plackal Tech)</strong><br />
+- Points forts : disponible en plusieurs langues<br />
+- Faiblesses : synchronisation cloud obligatoire, fonctionnalités avancées payantes</p>
+<h4 id="212-tableau-comparatif">2.1.2 Tableau comparatif</h4>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Clue</th>
+<th>Flo</th>
+<th>Period Tracker</th>
+<th><strong>GUISS MBAAKH</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Langue française</td>
+<td>Partielle</td>
+<td>Oui</td>
+<td>Non</td>
+<td><strong>Oui (100 %)</strong></td>
+</tr>
+<tr>
+<td>Données locales</td>
+<td>Non</td>
+<td>Non</td>
+<td>Non</td>
+<td><strong>Oui</strong></td>
+</tr>
+<tr>
+<td>Sans connexion</td>
+<td>Non</td>
+<td>Non</td>
+<td>Partiel</td>
+<td><strong>Oui</strong></td>
+</tr>
+<tr>
+<td>Gratuit et sans pub</td>
+<td>Non</td>
+<td>Non</td>
+<td>Non</td>
+<td><strong>Oui</strong></td>
+</tr>
+<tr>
+<td>Code PIN</td>
+<td>Non</td>
+<td>Non</td>
+<td>Non</td>
+<td><strong>Oui</strong></td>
+</tr>
+<tr>
+<td>Mode discret</td>
+<td>Non</td>
+<td>Non</td>
+<td>Non</td>
+<td><strong>Oui</strong></td>
+</tr>
+<tr>
+<td>Adapté Afrique Ouest</td>
+<td>Non</td>
+<td>Non</td>
+<td>Non</td>
+<td><strong>Oui</strong></td>
+</tr>
+<tr>
+<td>Conseils par phase</td>
+<td>Payant</td>
+<td>Payant</td>
+<td>Non</td>
+<td><strong>Oui (gratuit)</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="213-conclusion-de-letude">2.1.3 Conclusion de l'étude</h4>
+<p>L'analyse confirme un <strong>vide réel</strong> sur le marché pour les femmes africaines francophones. Aucune application existante ne combine :<br />
+- Langue française complète<br />
+- Données 100 % locales<br />
+- Mode discret intégré<br />
+- Conseils gratuits adaptés culturellement<br />
+- Fonctionnement hors connexion</p>
+<p>GUISS MBAAKH est positionnée pour combler ces lacunes.</p>
+<h3 id="22-presentation-de-la-plateforme-guiss-mbaakh">2.2 Présentation de la plateforme GUISS MBAAKH</h3>
+<h4 id="221-charte-visuelle-par-phase-du-cycle">2.2.1 Charte visuelle par phase du cycle</h4>
+<p>L'une des caractéristiques les plus distinctives de GUISS MBAAKH est son <strong>système de couleurs adaptatif</strong> : la palette de l'interface change automatiquement selon la phase du cycle détectée, offrant une expérience immersive et intuitive.</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Couleur dominante</th>
+<th>Gradient</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menstruelle</td>
+<td>Rose</td>
+<td><code>#E8527A → #B52060</code></td>
+<td>Corps qui se renouvelle</td>
+</tr>
+<tr>
+<td>Folliculaire</td>
+<td>Vert</td>
+<td><code>#26B593 → #0A8A6A</code></td>
+<td>Énergie montante</td>
+</tr>
+<tr>
+<td>Ovulation</td>
+<td>Violet</td>
+<td><code>#9575CD → #5E35B1</code></td>
+<td>Pic de fertilité et créativité</td>
+</tr>
+<tr>
+<td>Lutéale</td>
+<td>Ambre</td>
+<td><code>#FFB74D → #E65100</code></td>
+<td>Préparation et intériorité</td>
+</tr>
+</tbody>
+</table>
+<h4 id="222-ecran-daccueil-phase-menstruelle">2.2.2 Écran d'accueil — Phase menstruelle</h4>
+<p><img alt="Écran d'accueil" src="assets/screenshots/screen_accueil.png" /></p>
+<p>L'accueil présente :<br />
+- Une <strong>carte hero</strong> avec gradient rose et jauge circulaire indiquant le jour dans le cycle<br />
+- Le nom et la description bienveillante de la phase active<br />
+- Trois tuiles d'information rapide : prochaine date de règles, jours restants, durée moyenne du cycle<br />
+- Le bouton d'action principal <strong>« Règles commencées »</strong></p>
+<h4 id="223-ecran-calendrier">2.2.3 Écran Calendrier</h4>
+<p><img alt="Écran calendrier" src="assets/screenshots/screen_calendrier.png" /></p>
+<p>Le calendrier mensuel interactif affiche les jours du cycle avec un code couleur (rose pour les règles, violet pour l'ovulation). L'utilisatrice navigue entre les mois et clique sur une date pour voir son statut.</p>
+<h4 id="224-ecran-conseils">2.2.4 Écran Conseils</h4>
+<p><img alt="Écran conseils" src="assets/screenshots/screen_conseils_liste.png" /></p>
+<p>Plus de 40 conseils filtrés automatiquement selon la phase active, organisés en 3 catégories : Nutrition, Sport et Gestion de la douleur.</p>
+<h4 id="225-ecran-parametres">2.2.5 Écran Paramètres</h4>
+<p><img alt="Écran paramètres" src="assets/screenshots/screen_parametres.png" /></p>
+<p>Configuration complète : durée du cycle (slider), notifications (délai, heure, mode discret), thème sombre et protection PIN.</p>
+<hr />
+<h2 id="chapitre-3-analyse-et-conception-des-differents-services-de-guiss-mbaakh">CHAPITRE 3 : ANALYSE ET CONCEPTION DES DIFFÉRENTS SERVICES DE GUISS MBAAKH</h2>
+<h3 id="31-analyse-des-besoins">3.1 Analyse des besoins</h3>
+<h4 id="311-specification-des-besoins">3.1.1 Spécification des besoins</h4>
+<h5 id="3111-besoins-fonctionnels">3.1.1.1 Besoins fonctionnels</h5>
+<p>Les besoins fonctionnels décrivent les fonctionnalités que le système doit impérativement proposer :</p>
+<p><strong>Module Cycle (enregistrement et suivi) :</strong><br />
+- BF01 : L'utilisatrice doit pouvoir déclarer le début de ses règles (avec date personnalisable)<br />
+- BF02 : L'utilisatrice doit pouvoir déclarer la fin de ses règles<br />
+- BF03 : L'utilisatrice doit pouvoir modifier la date de début d'un cycle en cours<br />
+- BF04 : L'utilisatrice doit pouvoir annuler une entrée de cycle en cours<br />
+- BF05 : Le système doit calculer automatiquement la durée moyenne du cycle (moyenne glissante sur les 4 derniers)<br />
+- BF06 : Le système doit prédire automatiquement la date des prochaines règles<br />
+- BF07 : Le système doit déterminer la phase du cycle en cours (menstruelle, folliculaire, ovulation, lutéale)<br />
+- BF08 : Le système doit calculer le jour courant dans le cycle</p>
+<p><strong>Module Calendrier :</strong><br />
+- BF09 : Afficher un calendrier mensuel interactif<br />
+- BF10 : Marquer les jours de règles en rose<br />
+- BF11 : Marquer les jours d'ovulation en violet<br />
+- BF12 : Afficher le statut d'un jour au clic</p>
+<p><strong>Module Conseils :</strong><br />
+- BF13 : Afficher des conseils filtrés selon la phase active<br />
+- BF14 : Organiser les conseils par catégorie (Nutrition, Sport, Douleur)<br />
+- BF15 : Permettre l'expansion d'un conseil pour voir son contenu détaillé</p>
+<p><strong>Module Statistiques :</strong><br />
+- BF16 : Afficher le nombre de cycles enregistrés<br />
+- BF17 : Afficher la durée moyenne du cycle et des règles<br />
+- BF18 : Afficher un graphique en barres des 6 derniers cycles</p>
+<p><strong>Module Paramètres :</strong><br />
+- BF19 : Permettre de configurer la durée du cycle et des règles via sliders<br />
+- BF20 : Permettre d'activer/désactiver les notifications et de les configurer (délai, heure)<br />
+- BF21 : Permettre d'activer un mode discret pour les notifications<br />
+- BF22 : Permettre de basculer entre thème clair et sombre<br />
+- BF23 : Permettre d'activer et de définir un code PIN à 4 chiffres<br />
+- BF24 : Envoyer une notification de test</p>
+<p><strong>Module Sécurité :</strong><br />
+- BF25 : Verrouiller l'accès à l'application par code PIN au démarrage<br />
+- BF26 : Afficher une animation shake en cas de PIN incorrect<br />
+- BF27 : Activer un mode discret sur les notifications (contenu neutre)</p>
+<h5 id="3112-besoins-non-fonctionnels">3.1.1.2 Besoins non fonctionnels</h5>
+<p>Les besoins non fonctionnels définissent les contraintes de qualité du système :</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Catégorie</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BNF01</td>
+<td><strong>Confidentialité</strong></td>
+<td>Toutes les données doivent rester sur l'appareil (aucun serveur distant)</td>
+</tr>
+<tr>
+<td>BNF02</td>
+<td><strong>Disponibilité</strong></td>
+<td>L'application doit fonctionner sans connexion Internet</td>
+</tr>
+<tr>
+<td>BNF03</td>
+<td><strong>Performance</strong></td>
+<td>L'application doit démarrer en moins de 2 secondes</td>
+</tr>
+<tr>
+<td>BNF04</td>
+<td><strong>Réactivité</strong></td>
+<td>Chaque action utilisateur doit produire une réponse visuelle immédiate</td>
+</tr>
+<tr>
+<td>BNF05</td>
+<td><strong>Compatibilité</strong></td>
+<td>Android API 21 minimum (Android 5.0+), iOS compatible</td>
+</tr>
+<tr>
+<td>BNF06</td>
+<td><strong>Maintenabilité</strong></td>
+<td>Architecture en couches, séparation stricte des responsabilités</td>
+</tr>
+<tr>
+<td>BNF07</td>
+<td><strong>Accessibilité</strong></td>
+<td>Interface en français, icônes intuitives, textes lisibles</td>
+</tr>
+<tr>
+<td>BNF08</td>
+<td><strong>Sécurité</strong></td>
+<td>Code PIN chiffré (flutter_secure_storage), données locales uniquement</td>
+</tr>
+<tr>
+<td>BNF09</td>
+<td><strong>Évolutivité</strong></td>
+<td>Architecture préparée pour l'ajout de modules (Coach IA, biométrie)</td>
+</tr>
+<tr>
+<td>BNF10</td>
+<td><strong>Légèreté</strong></td>
+<td>APK compact, aucune dépendance à des services cloud</td>
+</tr>
+</tbody>
+</table>
+<h4 id="312-modelisation">3.1.2 Modélisation</h4>
+<p>La modélisation de l'application suit le standard <strong>UML (Unified Modeling Language)</strong>. Trois types de diagrammes ont été produits :</p>
+<ol>
+<li><strong>Diagrammes de cas d'utilisation</strong> — pour identifier les acteurs et leurs interactions</li>
+<li><strong>Diagrammes de séquences</strong> — pour décrire les flux d'actions dans le temps</li>
+<li><strong>Diagramme de classes</strong> — pour représenter la structure des données et leurs relations</li>
+</ol>
+<p><strong>Acteurs identifiés :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Acteur</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Utilisatrice</strong></td>
+<td>Acteur principal — interagit avec toutes les fonctionnalités</td>
+</tr>
+<tr>
+<td><strong>Système (CycleProvider)</strong></td>
+<td>Gère l'état global et orchestre les services</td>
+</tr>
+<tr>
+<td><strong>StorageService (Hive)</strong></td>
+<td>Persiste et récupère les données localement</td>
+</tr>
+<tr>
+<td><strong>NotificationService</strong></td>
+<td>Planifie et envoie les notifications locales</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-conception-du-systeme">3.2 Conception du système</h3>
+<h4 id="321-diagrammes-de-cas-dutilisation-use-case">3.2.1 Diagrammes de cas d'utilisation (Use Case)</h4>
+<p><strong>Cas d'utilisation principal — Module Cycle :</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="w">                    </span>┌─────────────────────────────────────────┐
+<span class="w">                    </span>│<span class="w">         </span><span class="nv">Syst</span>è<span class="nv">me</span><span class="w"> </span><span class="nv">GUISS</span><span class="w"> </span><span class="nv">MBAAKH</span><span class="w">             </span>│
+<span class="w">                    </span>│<span class="w">                                          </span>│
+<span class="w">                    </span>│<span class="w">  </span>┌──────────────────────────────────┐<span class="w">   </span>│
+<span class="w">                    </span>│<span class="w">  </span>│<span class="w">    </span><span class="o">&lt;&lt;</span><span class="k">include</span><span class="o">&gt;&gt;</span><span class="w">                   </span>│<span class="w">   </span>│
+<span class="w">    </span>┌───────────┐<span class="w">   </span>│<span class="w">  </span>│<span class="w">  </span><span class="nv">D</span>é<span class="nv">clarer</span><span class="w"> </span><span class="nv">d</span>é<span class="nv">but</span><span class="w"> </span><span class="nv">des</span><span class="w"> </span><span class="nv">r</span>è<span class="nv">gles</span><span class="w">       </span>│<span class="w">   </span>│
+<span class="w">    </span>│<span class="w">           </span>│───┼──▶<span class="w">  </span><span class="nv">Choisir</span><span class="w"> </span><span class="nv">une</span><span class="w"> </span><span class="nv">date</span><span class="w">                </span>│<span class="w">   </span>│
+<span class="w">    </span>│<span class="w">           </span>│<span class="w">   </span>│<span class="w">  </span>└──────────────────────────────────┘<span class="w">   </span>│
+<span class="w">    </span>│<span class="w">           </span>│<span class="w">   </span>│<span class="w">                                          </span>│
+<span class="w">    </span>│<span class="w">           </span>│<span class="w">   </span>│<span class="w">  </span>┌──────────────────────────────────┐<span class="w">   </span>│
+<span class="w">    </span>│<span class="nv">Utilisatrice</span>│──┼──▶<span class="w">  </span><span class="nv">D</span>é<span class="nv">clarer</span><span class="w"> </span><span class="nv">fin</span><span class="w"> </span><span class="nv">des</span><span class="w"> </span><span class="nv">r</span>è<span class="nv">gles</span><span class="w">          </span>│<span class="w">   </span>│
+<span class="w">    </span>│<span class="w">           </span>│<span class="w">   </span>│<span class="w">  </span>└──────────────────────────────────┘<span class="w">   </span>│
+<span class="w">    </span>│<span class="w">           </span>│<span class="w">   </span>│<span class="w">                                          </span>│
+<span class="w">    </span>│<span class="w">           </span>│<span class="w">   </span>│<span class="w">  </span>┌──────────────────────────────────┐<span class="w">   </span>│
+<span class="w">    </span>│<span class="w">           </span>│───┼──▶<span class="w">  </span><span class="nv">Consulter</span><span class="w"> </span><span class="nv">phase</span><span class="w"> </span><span class="nv">du</span><span class="w"> </span><span class="nv">cycle</span><span class="w">         </span>│<span class="w">   </span>│
+<span class="w">    </span>│<span class="w">           </span>│<span class="w">   </span>│<span class="w">  </span>│<span class="w">    </span><span class="o">&lt;&lt;</span><span class="nv">extend</span><span class="o">&gt;&gt;</span><span class="w">                    </span>│<span class="w">   </span>│
+<span class="w">    </span>└───────────┘<span class="w">   </span>│<span class="w">  </span>│<span class="w">  </span><span class="nv">Voir</span><span class="w"> </span><span class="nv">conseils</span><span class="w"> </span><span class="nv">de</span><span class="w"> </span><span class="nv">la</span><span class="w"> </span><span class="nv">phase</span><span class="w">        </span>│<span class="w">   </span>│
+<span class="w">                    </span>│<span class="w">  </span>└──────────────────────────────────┘<span class="w">   </span>│
+<span class="w">                    </span>│<span class="w">                                          </span>│
+<span class="w">                    </span>│<span class="w">  </span>┌──────────────────────────────────┐<span class="w">   </span>│
+<span class="w">                    </span>│<span class="w">  </span>│<span class="w">  </span><span class="nv">Configurer</span><span class="w"> </span><span class="nv">notifications</span><span class="w">         </span>│<span class="w">   </span>│
+<span class="w">                    </span>│<span class="w">  </span>│<span class="w">    </span><span class="o">&lt;&lt;</span><span class="k">include</span><span class="o">&gt;&gt;</span><span class="w">                   </span>│<span class="w">   </span>│
+<span class="w">                    </span>│<span class="w">  </span>│<span class="w">  </span><span class="nv">Activer</span><span class="w"> </span><span class="nv">mode</span><span class="w"> </span><span class="nv">discret</span><span class="w">             </span>│<span class="w">   </span>│
+<span class="w">                    </span>│<span class="w">  </span>└──────────────────────────────────┘<span class="w">   </span>│
+<span class="w">                    </span>│<span class="w">                                          </span>│
+<span class="w">                    </span>│<span class="w">  </span>┌──────────────────────────────────┐<span class="w">   </span>│
+<span class="w">                    </span>│<span class="w">  </span>│<span class="w">  </span><span class="nv">S</span>é<span class="nv">curiser</span><span class="w"> </span><span class="nv">l</span><span class="err">&#39;accès (PIN)          │   │</span>
+<span class="err">                    │  └──────────────────────────────────┘   │</span>
+<span class="err">                    └─────────────────────────────────────────┘</span>
+</code></pre></div>
+
+<p><strong>Cas d'utilisation — Module Sécurité :</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="w">    </span><span class="err">┌───────────┐</span>
+<span class="w">    </span><span class="err">│</span><span class="w">           </span><span class="err">│</span><span class="w">     </span><span class="err">┌─────────────────────────────────────┐</span>
+<span class="w">    </span><span class="err">│</span><span class="w">           </span><span class="err">│</span><span class="w">     </span><span class="err">│</span><span class="w">  </span><span class="p">[</span><span class="n">PIN</span><span class="w"> </span><span class="n">activé</span><span class="p">]</span><span class="w">                       </span><span class="err">│</span>
+<span class="w">    </span><span class="err">│</span><span class="n">Utilisatrice</span><span class="err">│────▶</span><span class="w">  </span><span class="n">Saisir</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="n">PIN</span><span class="w"> </span><span class="p">(</span><span class="mi">4</span><span class="w"> </span><span class="n">chiffres</span><span class="p">)</span><span class="w">        </span><span class="err">│</span>
+<span class="w">    </span><span class="err">│</span><span class="w">           </span><span class="err">│</span><span class="w">     </span><span class="err">│</span><span class="w">    </span><span class="err">→</span><span class="w"> </span><span class="n">Succès</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">accès</span><span class="w"> </span><span class="n">accordé</span><span class="w">          </span><span class="err">│</span>
+<span class="w">    </span><span class="err">│</span><span class="w">           </span><span class="err">│</span><span class="w">     </span><span class="err">│</span><span class="w">    </span><span class="err">→</span><span class="w"> </span><span class="n">Échec</span><span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="n">animation</span><span class="w"> </span><span class="n">shake</span><span class="w">        </span><span class="err">│</span>
+<span class="w">    </span><span class="err">└───────────┘</span><span class="w">     </span><span class="err">│</span><span class="w">             </span><span class="o">+</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="n">erreur</span><span class="w">         </span><span class="err">│</span>
+<span class="w">                      </span><span class="err">└─────────────────────────────────────┘</span>
+</code></pre></div>
+
+<p><strong>Cas d'utilisation — Module Notifications :</strong></p>
+<div class="codehilite"><pre><span></span><code>    ┌───────────┐
+    │           │     ┌─────────────────────────────────────┐
+    │           │────▶│  Activer les notifications           │
+    │           │     │  Définir jours avant les règles      │
+    │Utilisatrice│────▶│  Choisir l&#39;heure de notification    │
+    │           │     │  Activer mode discret                │
+    │           │     │  Tester la notification              │
+    └───────────┘     └─────────────────────────────────────┘
+</code></pre></div>
+
+<h4 id="322-diagrammes-de-sequences">3.2.2 Diagrammes de séquences</h4>
+<p><strong>Séquence 1 : Déclarer le début des règles</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="n">Utilisatrice</span><span class="w">    </span><span class="n">HomeScreen</span><span class="w">    </span><span class="n">CycleProvider</span><span class="w">    </span><span class="n">StorageService</span><span class="w">    </span><span class="n">NotifService</span>
+<span class="w">     </span><span class="err">│</span><span class="w">               </span><span class="err">│</span><span class="w">               </span><span class="err">│</span><span class="w">                </span><span class="err">│</span><span class="w">               </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│──</span><span class="n">Appuyer</span><span class="w"> </span><span class="n">sur</span><span class="err">──▶</span><span class="w">               </span><span class="err">│</span><span class="w">                </span><span class="err">│</span><span class="w">               </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">  </span><span class="s2">&quot;Règles       │               │                │               │</span>
+<span class="w">     </span><span class="err">│</span><span class="w">  </span><span class="n">commencées</span><span class="s2">&quot;   │               │                │               │</span>
+<span class="w">     </span><span class="err">│</span><span class="w">               </span><span class="err">│──</span><span class="n">Ouvrir</span><span class="err">──────▶│</span><span class="w">                </span><span class="err">│</span><span class="w">               </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">               </span><span class="err">│</span><span class="w">  </span><span class="n">DatePicker</span><span class="w">   </span><span class="err">│</span><span class="w">                </span><span class="err">│</span><span class="w">               </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│◀──────────────│</span><span class="w">               </span><span class="err">│</span><span class="w">                </span><span class="err">│</span><span class="w">               </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│──</span><span class="n">Confirmer</span><span class="err">────▶</span><span class="w">               </span><span class="err">│</span><span class="w">                </span><span class="err">│</span><span class="w">               </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">   </span><span class="n">la</span><span class="w"> </span><span class="n">date</span><span class="w">      </span><span class="err">│──</span><span class="n">startPeriod</span><span class="p">(</span><span class="n">date</span><span class="p">)</span><span class="err">────────────▶</span><span class="w">               </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">               </span><span class="err">│</span><span class="w">               </span><span class="err">│──</span><span class="n">saveCycle</span><span class="p">()</span><span class="err">──▶│</span><span class="w">               </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">               </span><span class="err">│</span><span class="w">               </span><span class="err">│◀──────────────</span><span class="o">-</span><span class="err">│</span><span class="w">               </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">               </span><span class="err">│</span><span class="w">               </span><span class="err">│──</span><span class="nb">load</span><span class="p">()</span><span class="err">────────▶</span><span class="w">               </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">               </span><span class="err">│</span><span class="w">               </span><span class="err">│◀──</span><span class="w"> </span><span class="n">cycles</span><span class="w"> </span><span class="err">─────│</span><span class="w">               </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">               </span><span class="err">│</span><span class="w">               </span><span class="err">│──</span><span class="n">_schedule</span><span class="p">()</span><span class="err">───────────────────▶</span>
+<span class="w">     </span><span class="err">│</span><span class="w">               </span><span class="err">│</span><span class="w">               </span><span class="err">│◀───────────────────────────────│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">               </span><span class="err">│</span><span class="w">               </span><span class="err">│──</span><span class="n">notifyListeners</span><span class="p">()</span><span class="w">             </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">               </span><span class="err">│◀──</span><span class="n">rebuild</span><span class="err">─────│</span><span class="w">                </span><span class="err">│</span><span class="w">               </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│◀──</span><span class="n">UI</span><span class="w"> </span><span class="n">mise</span><span class="err">─────│</span><span class="w">               </span><span class="err">│</span><span class="w">                </span><span class="err">│</span><span class="w">               </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">  </span><span class="err">à</span><span class="w"> </span><span class="n">jour</span><span class="w">        </span><span class="err">│</span><span class="w">               </span><span class="err">│</span><span class="w">                </span><span class="err">│</span><span class="w">               </span><span class="err">│</span>
+</code></pre></div>
+
+<p><strong>Séquence 2 : Déverrouillage par PIN</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="n">Utilisatrice</span><span class="w">    </span><span class="n">PinGate</span><span class="w">    </span><span class="n">PinLockScreen</span><span class="w">    </span><span class="n">CycleProvider</span><span class="w">    </span><span class="n">MainShell</span>
+<span class="w">     </span><span class="err">│</span><span class="w">             </span><span class="err">│</span><span class="w">              </span><span class="err">│</span><span class="w">                </span><span class="err">│</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│──</span><span class="n">Ouvrir</span><span class="err">─────▶</span><span class="w">              </span><span class="err">│</span><span class="w">                </span><span class="err">│</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">  </span><span class="n">l</span><span class="err">&#39;</span><span class="n">app</span><span class="w">       </span><span class="err">│──</span><span class="n">watch</span><span class="p">()</span><span class="err">────▶</span><span class="w">                </span><span class="err">│</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">             </span><span class="err">│</span><span class="w">              </span><span class="err">│◀───</span><span class="n">settings</span><span class="err">────│</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">             </span><span class="err">│──</span><span class="p">[</span><span class="n">PIN</span><span class="w"> </span><span class="n">actif</span><span class="p">]</span><span class="err">─▶</span><span class="w">                </span><span class="err">│</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">             </span><span class="err">│</span><span class="w">              </span><span class="err">│──</span><span class="n">Afficher</span><span class="err">──────▶</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">             </span><span class="err">│</span><span class="w">              </span><span class="err">│</span><span class="w">  </span><span class="n">clavier</span><span class="w"> </span><span class="n">PIN</span><span class="w">   </span><span class="err">│</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│◀────────────│──────────────│</span><span class="w">                </span><span class="err">│</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│──</span><span class="n">Saisir</span><span class="err">─────────────────────▶</span><span class="w">              </span><span class="err">│</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">  </span><span class="n">PIN</span><span class="w">         </span><span class="err">│</span><span class="w">              </span><span class="err">│──</span><span class="n">Vérifier</span><span class="w">      </span><span class="err">│</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">             </span><span class="err">│</span><span class="w">              </span><span class="err">│</span><span class="w">  </span><span class="n">le</span><span class="w"> </span><span class="n">code</span><span class="w">       </span><span class="err">│</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">             </span><span class="err">│</span><span class="w">              </span><span class="err">│──</span><span class="p">[</span><span class="n">Correct</span><span class="p">]</span><span class="err">─────▶</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">             </span><span class="err">│◀─</span><span class="n">onUnlocked</span><span class="p">()</span><span class="err">│</span><span class="w">                </span><span class="err">│</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">             </span><span class="err">│──</span><span class="n">setState</span><span class="err">────▶</span><span class="w">                </span><span class="err">│</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">             </span><span class="err">│</span><span class="w">  </span><span class="n">_unlocked</span><span class="o">=</span><span class="nb">true</span><span class="w">               </span><span class="err">│</span><span class="w">              </span><span class="err">│</span>
+<span class="w">     </span><span class="err">│</span><span class="w">             </span><span class="err">│──────────────────────────────────────────────▶</span>
+<span class="w">     </span><span class="err">│◀────────────│──────────────│────────────────│──</span><span class="n">MainShell</span><span class="err">───│</span>
+</code></pre></div>
+
+<p><strong>Séquence 3 : Planification d'une notification</strong></p>
+<div class="codehilite"><pre><span></span><code>CycleProvider    CycleService    NotificationService    Système OS
+     │                │                  │                  │
+     │──predictNextPeriod()              │                  │
+     │──────────────▶│                  │                  │
+     │◀─nextDate─────│                  │                  │
+     │                │                  │                  │
+     │──schedule(nextDate, settings)─────▶                  │
+     │                │                  │──cancelAll()─────▶
+     │                │                  │◀─────────────────│
+     │                │                  │──Calculer TZDate  │
+     │                │                  │──zonedSchedule()─▶
+     │                │                  │◀─────────────────│
+     │◀──────────────────────────────────│                  │
+     │                │                  │                  │
+     │           [Au moment prévu]        │                  │
+     │                │                  │◀──Déclencher──────│
+     │                │                  │  notification     │
+</code></pre></div>
+
+<h4 id="323-diagramme-de-classes">3.2.3 Diagramme de classes</h4>
+<div class="codehilite"><pre><span></span><code><span class="err">┌──────────────────────────┐</span>
+<span class="err">│</span><span class="w">       </span><span class="nx">CycleEntry</span><span class="w">          </span><span class="err">│</span>
+<span class="err">│</span><span class="w">  </span><span class="p">(</span><span class="err">@</span><span class="nx">HiveType</span><span class="w"> </span><span class="nx">typeId</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">    </span><span class="err">│</span>
+<span class="err">├──────────────────────────┤</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">id</span><span class="p">:</span><span class="w"> </span><span class="nx">String</span><span class="w">              </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">startDate</span><span class="p">:</span><span class="w"> </span><span class="nx">DateTime</span><span class="w">     </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">endDate</span><span class="p">:</span><span class="w"> </span><span class="nx">DateTime</span><span class="p">?</span><span class="w">      </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">flowLevel</span><span class="p">:</span><span class="w"> </span><span class="nx">int</span><span class="w">          </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">notes</span><span class="p">:</span><span class="w"> </span><span class="nx">String</span><span class="w">           </span><span class="err">│</span>
+<span class="err">├──────────────────────────┤</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">duration</span><span class="p">():</span><span class="w"> </span><span class="nx">int</span><span class="p">?</span><span class="w">        </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">isOngoing</span><span class="p">():</span><span class="w"> </span><span class="kt">bool</span><span class="w">       </span><span class="err">│</span>
+<span class="err">└──────────────────────────┘</span>
+<span class="w">            </span><span class="err">│</span>
+<span class="w">            </span><span class="err">│</span><span class="w"> </span><span class="mi">1</span><span class="p">..</span><span class="o">*</span>
+<span class="w">            </span><span class="err">│</span>
+<span class="err">┌───────────▼──────────────┐</span><span class="w">      </span><span class="err">┌──────────────────────────┐</span>
+<span class="err">│</span><span class="w">      </span><span class="nx">CycleProvider</span><span class="w">        </span><span class="err">│◀─────│</span><span class="w">      </span><span class="nx">UserSettings</span><span class="w">         </span><span class="err">│</span>
+<span class="err">│</span><span class="w">   </span><span class="p">(</span><span class="nx">ChangeNotifier</span><span class="p">)</span><span class="w">        </span><span class="err">│</span><span class="w"> </span><span class="mi">1</span><span class="w">    </span><span class="err">│</span><span class="w">  </span><span class="p">(</span><span class="err">@</span><span class="nx">HiveType</span><span class="w"> </span><span class="nx">typeId</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">    </span><span class="err">│</span>
+<span class="err">├──────────────────────────┤</span><span class="w">      </span><span class="err">├──────────────────────────┤</span>
+<span class="err">│</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">_cycles</span><span class="p">:</span><span class="w"> </span><span class="nx">List</span><span class="p">&lt;</span><span class="nx">Cycle</span><span class="p">&gt;</span><span class="w">   </span><span class="err">│</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">avgCycleLength</span><span class="p">:</span><span class="w"> </span><span class="nx">int</span><span class="w">     </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">_settings</span><span class="p">:</span><span class="w"> </span><span class="nx">UserSettings</span><span class="w"> </span><span class="err">│</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">avgPeriodLength</span><span class="p">:</span><span class="w"> </span><span class="nx">int</span><span class="w">    </span><span class="err">│</span>
+<span class="err">├──────────────────────────┤</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">notifEnabled</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="w">      </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">currentPhase</span><span class="p">:</span><span class="w"> </span><span class="nx">CyclePhase</span><span class="err">│</span><span class="w">     </span><span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">notifDaysBefore</span><span class="p">:</span><span class="w"> </span><span class="nx">int</span><span class="w">    </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">cycleDay</span><span class="p">:</span><span class="w"> </span><span class="nx">int</span><span class="w">           </span><span class="err">│</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">pinEnabled</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="w">        </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">nextPeriodDate</span><span class="p">:</span><span class="w"> </span><span class="nx">DateTime</span><span class="err">│</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">pin</span><span class="p">:</span><span class="w"> </span><span class="nx">String</span><span class="p">?</span><span class="w">            </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">isPeriodOngoing</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="w">   </span><span class="err">│</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">darkMode</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="w">          </span><span class="err">│</span>
+<span class="err">├──────────────────────────┤</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">discretMode</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="w">       </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">startPeriod</span><span class="p">()</span><span class="w">           </span><span class="err">│</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">notifHour</span><span class="p">:</span><span class="w"> </span><span class="nx">int</span><span class="w">          </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">endPeriod</span><span class="p">()</span><span class="w">             </span><span class="err">│</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">notifMinute</span><span class="p">:</span><span class="w"> </span><span class="nx">int</span><span class="w">        </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">cancelOngoingPeriod</span><span class="p">()</span><span class="w">   </span><span class="err">│</span><span class="w">      </span><span class="err">├──────────────────────────┤</span>
+<span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">saveSettings</span><span class="p">()</span><span class="w">          </span><span class="err">│</span><span class="w">      </span><span class="err">│</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">themeMode</span><span class="p">:</span><span class="w"> </span><span class="nx">ThemeMode</span><span class="w">    </span><span class="err">│</span>
+<span class="err">└──────────┬───────────────┘</span><span class="w">      </span><span class="err">└──────────────────────────┘</span>
+<span class="w">           </span><span class="err">│</span><span class="w"> </span><span class="nx">uses</span>
+<span class="w">     </span><span class="err">┌─────┼─────────────┐</span>
+<span class="w">     </span><span class="err">│</span><span class="w">     </span><span class="err">│</span><span class="w">             </span><span class="err">│</span>
+<span class="w">     </span><span class="err">▼</span><span class="w">     </span><span class="err">▼</span><span class="w">             </span><span class="err">▼</span>
+<span class="err">┌─────────────┐</span><span class="w">  </span><span class="err">┌──────────────┐</span><span class="w">  </span><span class="err">┌───────────────────────┐</span>
+<span class="err">│</span><span class="nx">CycleService</span><span class="w"> </span><span class="err">│</span><span class="w">  </span><span class="err">│</span><span class="nx">StorageService</span><span class="err">│</span><span class="w">  </span><span class="err">│</span><span class="w">  </span><span class="nx">NotificationService</span><span class="w">  </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="p">(</span><span class="nx">static</span><span class="p">)</span><span class="w">    </span><span class="err">│</span><span class="w">  </span><span class="err">│</span><span class="w">  </span><span class="p">(</span><span class="nx">static</span><span class="p">)</span><span class="w">    </span><span class="err">│</span><span class="w">  </span><span class="err">│</span><span class="w">      </span><span class="p">(</span><span class="nx">static</span><span class="p">)</span><span class="w">         </span><span class="err">│</span>
+<span class="err">├─────────────┤</span><span class="w">  </span><span class="err">├──────────────┤</span><span class="w">  </span><span class="err">├───────────────────────┤</span>
+<span class="err">│</span><span class="o">+</span><span class="nx">calculateAvg</span><span class="err">│</span><span class="w">  </span><span class="err">│</span><span class="o">+</span><span class="nx">saveCycle</span><span class="p">()</span><span class="w">  </span><span class="err">│</span><span class="w">  </span><span class="err">│</span><span class="o">+</span><span class="nx">init</span><span class="p">()</span><span class="w">                </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="nx">Cycle</span><span class="p">()</span><span class="w">     </span><span class="err">│</span><span class="w">  </span><span class="err">│</span><span class="o">+</span><span class="nx">getAllCycles</span><span class="p">()</span><span class="err">│</span><span class="w">  </span><span class="err">│</span><span class="o">+</span><span class="nx">schedule</span><span class="p">()</span><span class="w">            </span><span class="err">│</span>
+<span class="err">│</span><span class="o">+</span><span class="nx">getCurrentP</span><span class="w"> </span><span class="err">│</span><span class="w">  </span><span class="err">│</span><span class="o">+</span><span class="nx">deleteCycle</span><span class="p">()</span><span class="err">│</span><span class="w">  </span><span class="err">│</span><span class="o">+</span><span class="nx">sendTest</span><span class="p">()</span><span class="w">            </span><span class="err">│</span>
+<span class="err">│</span><span class="w"> </span><span class="nx">hase</span><span class="p">()</span><span class="w">      </span><span class="err">│</span><span class="w">  </span><span class="err">│</span><span class="o">+</span><span class="nx">saveSettings</span><span class="p">()</span><span class="err">│</span><span class="w">  </span><span class="err">│</span><span class="o">+</span><span class="nx">cancelAll</span><span class="p">()</span><span class="w">           </span><span class="err">│</span>
+<span class="err">│</span><span class="o">+</span><span class="nx">getCycleDay</span><span class="p">()</span><span class="err">│</span><span class="w">  </span><span class="err">│</span><span class="o">+</span><span class="nx">getSettings</span><span class="p">()</span><span class="w"> </span><span class="err">│</span><span class="w">  </span><span class="err">└───────────────────────┘</span>
+<span class="err">│</span><span class="o">+</span><span class="nx">predictNext</span><span class="w"> </span><span class="err">│</span><span class="w">  </span><span class="err">└──────────────┘</span>
+<span class="err">│</span><span class="w"> </span><span class="nx">Period</span><span class="p">()</span><span class="w">    </span><span class="err">│</span>
+<span class="err">└─────────────┘</span>
+</code></pre></div>
+
+<p><strong>Énumération <code>CyclePhase</code> :</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="n">enum</span><span class="w"> </span><span class="n">CyclePhase</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">menstrual</span><span class="p">,</span><span class="w"> </span><span class="n">follicular</span><span class="p">,</span><span class="w"> </span><span class="n">ovulation</span><span class="p">,</span><span class="w"> </span><span class="n">luteal</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<hr />
+<h2 id="chapitre-4-etude-des-technologies-langages-implementation-et-tests">CHAPITRE 4 : ÉTUDE DES TECHNOLOGIES, LANGAGES, IMPLÉMENTATION ET TESTS</h2>
+<h3 id="41-outils-utilises">4.1 Outils utilisés</h3>
+<h4 id="411-android-studio">4.1.1 Android Studio</h4>
+<p><img alt="Android Studio" src="assets/screenshots/screen_ide.png" /></p>
+<p>Android Studio est l'IDE officiel pour le développement Android, basé sur IntelliJ IDEA. Il a été utilisé comme environnement principal de développement pour ce projet grâce à :<br />
+- Le <strong>plugin Flutter</strong> et <strong>Dart</strong> intégrés<br />
+- Le gestionnaire d'émulateurs <strong>AVD Manager</strong> (Android Virtual Device)<br />
+- Le <strong>débogueur Flutter</strong> avec hot reload<br />
+- Le <strong>profiler</strong> de performances<br />
+- La <strong>console de logs</strong> (logcat) pour le diagnostic</p>
+<p><strong>Version utilisée :</strong> Android Studio Ladybug (2024.2.x)</p>
+<h4 id="412-github">4.1.2 GitHub</h4>
+<p>GitHub a été utilisé comme plateforme de versionnement et de sauvegarde du code source :<br />
+- Suivi des modifications par commits<br />
+- Sauvegarde distante du projet<br />
+- Historique complet du développement</p>
+<h4 id="413-pubdev-gestionnaire-de-paquets-dartflutter">4.1.3 pub.dev (Gestionnaire de paquets Dart/Flutter)</h4>
+<p><code>pub.dev</code> est le dépôt officiel des packages Flutter/Dart, équivalent à npm pour JavaScript ou pip pour Python. Toutes les dépendances du projet y ont été récupérées via <code>pubspec.yaml</code>.</p>
+<h4 id="414-chatgpt-intelligence-artificielle">4.1.4 ChatGPT / Intelligence Artificielle</h4>
+<p>Des outils d'IA générative ont été utilisés en support pour :<br />
+- La rédaction des conseils de santé (40+ entrées)<br />
+- La validation des formules de calcul des phases du cycle<br />
+- L'aide à la résolution de problèmes techniques ponctuels</p>
+<h4 id="415-adb-android-debug-bridge">4.1.5 ADB (Android Debug Bridge)</h4>
+<p><code>adb</code> est un outil en ligne de commande inclus dans le SDK Android permettant de :<br />
+- Installer l'APK sur l'émulateur<br />
+- Consulter les logs de l'application<br />
+- Vérifier l'espace disque de l'émulateur (<code>adb shell df -h</code>)<br />
+- Diagnostiquer les erreurs d'installation</p>
+<h4 id="416-visual-studio-code">4.1.6 Visual Studio Code</h4>
+<p>VS Code a été utilisé en complément pour l'édition rapide de fichiers JSON (données des conseils) et la rédaction de la documentation.</p>
+<h3 id="42-choix-technologiques">4.2 Choix technologiques</h3>
+<h4 id="421-flutter">4.2.1 Flutter</h4>
+<p>Flutter est le framework principal du projet. Développé par Google, il permet de créer des applications mobiles natives pour Android et iOS à partir d'un seul code source.</p>
+<p><strong>Raisons du choix :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cross-platform</strong></td>
+<td>Un seul code compile en natif Android et iOS</td>
+</tr>
+<tr>
+<td><strong>Performance native</strong></td>
+<td>Rendu via le moteur Skia/Impeller, sans pont JavaScript</td>
+</tr>
+<tr>
+<td><strong>Hot Reload</strong></td>
+<td>Rechargement instantané de l'UI pendant le développement</td>
+</tr>
+<tr>
+<td><strong>Material Design 3</strong></td>
+<td>Composants UI modernes et accessibles prêts à l'emploi</td>
+</tr>
+<tr>
+<td><strong>Écosystème riche</strong></td>
+<td>+30 000 packages disponibles sur pub.dev</td>
+</tr>
+</tbody>
+</table>
+<h4 id="422-dart">4.2.2 Dart</h4>
+<p>Dart est le langage de programmation de Flutter. C'est un langage fortement typé, null-safe depuis la version 2.12, compilé AOT (Ahead-Of-Time).</p>
+<p><strong>Caractéristiques utilisées dans le projet :</strong><br />
+- <strong>Null safety</strong> : prévention des erreurs <code>null</code> à la compilation<br />
+- <strong><code>async</code>/<code>await</code></strong> : gestion propre des opérations asynchrones (Hive, notifications)<br />
+- <strong>Extension methods</strong> : enrichissement des types existants<br />
+- <strong>Classes abstraites et interfaces</strong> : structuration du code</p>
+<h4 id="423-hive-base-de-donnees-locale">4.2.3 Hive (Base de données locale)</h4>
+<p>Hive est une base de données NoSQL légère, orientée clé-valeur, spécialement conçue pour Flutter. Elle stocke les données en binaire sur le stockage interne de l'appareil.</p>
+<p><strong>Pourquoi Hive plutôt que SQLite :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Hive</th>
+<th>SQLite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>Très rapide (binaire)</td>
+<td>Correcte (SQL)</td>
+</tr>
+<tr>
+<td>Complexité</td>
+<td>Simple (objets Dart)</td>
+<td>Requêtes SQL requises</td>
+</tr>
+<tr>
+<td>Chiffrement</td>
+<td>Intégré (HiveAES)</td>
+<td>Plugin supplémentaire</td>
+</tr>
+<tr>
+<td>Flutter natif</td>
+<td>Oui</td>
+<td>Non (plugin tiers)</td>
+</tr>
+<tr>
+<td>Serveur</td>
+<td>Non requis</td>
+<td>Non requis</td>
+</tr>
+</tbody>
+</table>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Déclaration d&#39;un modèle Hive</span>
+<span class="nd">@HiveType</span><span class="p">(</span><span class="nl">typeId:</span><span class="w"> </span><span class="m">0</span><span class="p">)</span>
+<span class="kd">class</span><span class="w"> </span><span class="nc">CycleEntry</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">HiveObject</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nd">@HiveField</span><span class="p">(</span><span class="m">0</span><span class="p">)</span><span class="w"> </span><span class="kd">late</span><span class="w"> </span><span class="kt">String</span><span class="w">   </span><span class="n">id</span><span class="p">;</span>
+<span class="w">  </span><span class="nd">@HiveField</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="kd">late</span><span class="w"> </span><span class="n">DateTime</span><span class="w"> </span><span class="n">startDate</span><span class="p">;</span>
+<span class="w">  </span><span class="nd">@HiveField</span><span class="p">(</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="n">DateTime</span><span class="o">?</span><span class="w">     </span><span class="n">endDate</span><span class="p">;</span>
+<span class="w">  </span><span class="nd">@HiveField</span><span class="p">(</span><span class="m">3</span><span class="p">)</span><span class="w"> </span><span class="kd">late</span><span class="w"> </span><span class="kt">int</span><span class="w">      </span><span class="n">flowLevel</span><span class="p">;</span>
+<span class="w">  </span><span class="nd">@HiveField</span><span class="p">(</span><span class="m">4</span><span class="p">)</span><span class="w"> </span><span class="kd">late</span><span class="w"> </span><span class="kt">String</span><span class="w">   </span><span class="n">notes</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h4 id="424-provider-gestion-detat">4.2.4 Provider (Gestion d'état)</h4>
+<p>Provider est la solution officielle recommandée par l'équipe Flutter pour la gestion de l'état réactif. Il est basé sur le pattern <code>ChangeNotifier</code>.</p>
+<p><strong>Flux de données unidirectionnel :</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="n">Action</span><span class="w"> </span><span class="n">UI</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">CycleProvider</span><span class="o">.</span><span class="n">method</span><span class="p">()</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">StorageService</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="nb">load</span><span class="p">()</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">notifyListeners</span><span class="p">()</span><span class="w"> </span><span class="err">→</span><span class="w"> </span><span class="n">Rebuild</span><span class="w"> </span><span class="n">UI</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="c1">// Injection à la racine de l&#39;application</span>
+<span class="n">ChangeNotifierProvider</span><span class="p">(</span>
+<span class="w">  </span><span class="nl">create:</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">CycleProvider</span><span class="p">()..</span><span class="n">load</span><span class="p">(),</span>
+<span class="w">  </span><span class="nl">child:</span><span class="w"> </span><span class="n">Consumer</span><span class="o">&lt;</span><span class="n">CycleProvider</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">    </span><span class="nl">builder:</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">provider</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">MaterialApp</span><span class="p">(</span>
+<span class="w">      </span><span class="nl">themeMode:</span><span class="w"> </span><span class="n">provider</span><span class="p">.</span><span class="n">settings</span><span class="p">.</span><span class="n">themeMode</span><span class="p">,</span>
+<span class="w">      </span><span class="p">...</span>
+<span class="w">    </span><span class="p">),</span>
+<span class="w">  </span><span class="p">),</span>
+<span class="p">)</span>
+</code></pre></div>
+
+<h4 id="425-flutter_local_notifications">4.2.5 flutter_local_notifications</h4>
+<p>Ce package gère les <strong>notifications locales planifiées</strong> sur Android et iOS, sans nécessiter de serveur push.</p>
+<p><strong>Fonctionnalités utilisées :</strong><br />
+- <code>zonedSchedule()</code> : notification planifiée à une date/heure précise avec fuseau horaire<br />
+- <code>cancelAll()</code> : annulation des notifications existantes avant replanification<br />
+- <code>show()</code> : notification immédiate (test)</p>
+<h4 id="426-table_calendar">4.2.6 table_calendar</h4>
+<p>Package de calendrier interactif hautement personnalisable pour Flutter. Utilisé pour l'écran Calendrier avec des <code>calendarBuilders</code> personnalisés pour afficher les codes couleur des phases.</p>
+<h4 id="427-fl_chart">4.2.7 fl_chart</h4>
+<p>Bibliothèque de graphiques pour Flutter. Utilisée dans l'écran Statistiques pour afficher un graphique en barres des 6 derniers cycles.</p>
+<h4 id="428-material-design-3">4.2.8 Material Design 3</h4>
+<p>L'application utilise <strong>Material Design 3</strong> (<code>useMaterial3: true</code>), la dernière version du design system de Google :<br />
+- <code>ColorScheme.fromSeed</code> : génération automatique d'une palette cohérente<br />
+- Composants modernes : <code>NavigationBar</code>, <code>Card</code>, <code>FilledButton</code>, <code>Slider</code><br />
+- Thème clair et sombre entièrement définis</p>
+<h4 id="429-modelisation-uml">4.2.9 Modélisation UML</h4>
+<p>Les diagrammes UML du projet ont été réalisés avec <strong>PowerAMC</strong> (ou équivalent) et représentés en ASCII dans ce rapport pour une lecture universelle.</p>
+<h3 id="43-implementation">4.3 Implémentation</h3>
+<h4 id="431-initialisation-du-projet">4.3.1 Initialisation du projet</h4>
+<p>Le projet a été initialisé avec la commande :</p>
+<div class="codehilite"><pre><span></span><code>flutter<span class="w"> </span>create<span class="w"> </span>--org<span class="w"> </span>com.flowcare<span class="w"> </span>--project-name<span class="w"> </span>guiss_mbaakh<span class="w"> </span>flowcare
+</code></pre></div>
+
+<p>L'arborescence finale du projet :</p>
+<div class="codehilite"><pre><span></span><code>flowcare/
+├── pubspec.yaml              # Dépendances Flutter
+├── lib/
+│   ├── main.dart             # Point d&#39;entrée
+│   ├── models/               # Modèles de données (Hive)
+│   ├── providers/            # CycleProvider (état global)
+│   ├── services/             # CycleService, StorageService, NotificationService
+│   ├── screens/              # 7 écrans
+│   ├── widgets/              # Composants réutilisables
+│   └── theme/                # Thème Material 3
+├── assets/
+│   ├── data/conseils.json    # 40+ conseils structurés
+│   └── images/               # Logo et splash
+└── android/                  # Configuration native Android
+</code></pre></div>
+
+<h4 id="432-conception-de-la-base-de-donnees">4.3.2 Conception de la base de données</h4>
+<p>La persistance repose sur <strong>Hive</strong> avec deux boîtes (équivalent de tables) :</p>
+<p><strong>Boîte <code>cycles</code> — Historique des cycles :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>String</td>
+<td>Identifiant unique (timestamp en ms)</td>
+</tr>
+<tr>
+<td><code>startDate</code></td>
+<td>DateTime</td>
+<td>Date de début des règles</td>
+</tr>
+<tr>
+<td><code>endDate</code></td>
+<td>DateTime?</td>
+<td>Date de fin (null = cycle en cours)</td>
+</tr>
+<tr>
+<td><code>flowLevel</code></td>
+<td>int</td>
+<td>Flux (1=léger, 2=moyen, 3=abondant)</td>
+</tr>
+<tr>
+<td><code>notes</code></td>
+<td>String</td>
+<td>Notes libres</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Boîte <code>settings</code> — Paramètres utilisateur :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Type</th>
+<th>Valeur par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>avgCycleLength</code></td>
+<td>int</td>
+<td>28</td>
+</tr>
+<tr>
+<td><code>avgPeriodLength</code></td>
+<td>int</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>notifEnabled</code></td>
+<td>bool</td>
+<td>false</td>
+</tr>
+<tr>
+<td><code>notifDaysBefore</code></td>
+<td>int</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>pinEnabled</code></td>
+<td>bool</td>
+<td>false</td>
+</tr>
+<tr>
+<td><code>pin</code></td>
+<td>String?</td>
+<td>null</td>
+</tr>
+<tr>
+<td><code>darkMode</code></td>
+<td>bool</td>
+<td>false</td>
+</tr>
+<tr>
+<td><code>discretMode</code></td>
+<td>bool</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Génération des adaptateurs :</strong></p>
+<div class="codehilite"><pre><span></span><code>flutter<span class="w"> </span>pub<span class="w"> </span>run<span class="w"> </span>build_runner<span class="w"> </span>build<span class="w"> </span>--delete-conflicting-outputs
+</code></pre></div>
+
+<h4 id="433-developpement-des-interfaces-utilisateur">4.3.3 Développement des interfaces utilisateur</h4>
+<p><strong>7 écrans développés :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Écran</th>
+<th>Fichier</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Splash</td>
+<td><code>splash_screen.dart</code></td>
+<td>Animation scale + fade (1,2 s)</td>
+</tr>
+<tr>
+<td>PIN Lock</td>
+<td><code>pin_lock_screen.dart</code></td>
+<td>Clavier numérique avec shake animation</td>
+</tr>
+<tr>
+<td>Accueil</td>
+<td><code>home_screen.dart</code></td>
+<td>Phase, actions, infos cycle</td>
+</tr>
+<tr>
+<td>Calendrier</td>
+<td><code>calendar_screen.dart</code></td>
+<td>table_calendar personnalisé</td>
+</tr>
+<tr>
+<td>Conseils</td>
+<td><code>conseils_screen.dart</code></td>
+<td>40+ conseils ExpansionTile</td>
+</tr>
+<tr>
+<td>Statistiques</td>
+<td><code>stats_screen.dart</code></td>
+<td>KPIs + graphique fl_chart</td>
+</tr>
+<tr>
+<td>Paramètres</td>
+<td><code>settings_screen.dart</code></td>
+<td>Configuration complète</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2 widgets réutilisables :</strong></p>
+<ul>
+<li><code>PhaseCard</code> : carte hero avec gradient adaptatif, jauge circulaire, icône par phase</li>
+<li><code>CycleInfoCard</code> : 3 tuiles (prochaine date, jours restants, durée moyenne)</li>
+</ul>
+<h4 id="434-algorithmes-de-calcul-du-cycle">4.3.4 Algorithmes de calcul du cycle</h4>
+<p><strong>Calcul de la durée moyenne (moyenne glissante, 4 derniers cycles) :</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="kd">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">calculateAvgCycle</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">CycleEntry</span><span class="o">&gt;</span><span class="w"> </span><span class="n">cycles</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">sorted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">CycleEntry</span><span class="o">&gt;</span><span class="p">.</span><span class="n">from</span><span class="p">(</span><span class="n">cycles</span><span class="p">)</span>
+<span class="w">    </span><span class="p">..</span><span class="n">sort</span><span class="p">((</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">startDate</span><span class="p">.</span><span class="n">compareTo</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">startDate</span><span class="p">));</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sorted</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">defaultCycleLength</span><span class="p">;</span><span class="w"> </span><span class="c1">// 28 j par défaut</span>
+
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">recent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sorted</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">3</span>
+<span class="w">      </span><span class="o">?</span><span class="w"> </span><span class="n">sorted</span><span class="p">.</span><span class="n">sublist</span><span class="p">(</span><span class="n">sorted</span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">4</span><span class="p">)</span>
+<span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="n">sorted</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">recent</span><span class="p">.</span><span class="n">length</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">total</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">recent</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">startDate</span><span class="p">.</span><span class="n">difference</span><span class="p">(</span><span class="n">recent</span><span class="p">[</span><span class="n">i</span><span class="o">-</span><span class="m">1</span><span class="p">].</span><span class="n">startDate</span><span class="p">).</span><span class="n">inDays</span><span class="p">;</span>
+<span class="w">    </span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">(</span><span class="n">total</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">count</span><span class="p">).</span><span class="n">round</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">defaultCycleLength</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>Détermination de la phase courante :</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="kd">static</span><span class="w"> </span><span class="n">CyclePhase</span><span class="w"> </span><span class="n">getCurrentPhase</span><span class="p">(</span><span class="n">List</span><span class="o">&lt;</span><span class="n">CycleEntry</span><span class="o">&gt;</span><span class="w"> </span><span class="n">cycles</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">avgCycleLength</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">day</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getCycleDay</span><span class="p">(</span><span class="n">cycles</span><span class="p">,</span><span class="w"> </span><span class="n">avgCycleLength</span><span class="p">);</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">avgPeriod</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_avgPeriodLength</span><span class="p">(</span><span class="n">cycles</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">day</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">avgPeriod</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">CyclePhase</span><span class="p">.</span><span class="n">menstrual</span><span class="p">;</span><span class="w">  </span><span class="c1">// J1 → fin règles</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">day</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">13</span><span class="p">)</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">CyclePhase</span><span class="p">.</span><span class="n">follicular</span><span class="p">;</span><span class="w"> </span><span class="c1">// Jours suivants → J13</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">day</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">16</span><span class="p">)</span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">CyclePhase</span><span class="p">.</span><span class="n">ovulation</span><span class="p">;</span><span class="w">  </span><span class="c1">// J14 → J16</span>
+<span class="w">  </span><span class="k">return</span><span class="w">                       </span><span class="n">CyclePhase</span><span class="p">.</span><span class="n">luteal</span><span class="p">;</span><span class="w">     </span><span class="c1">// J17 → fin cycle</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h4 id="435-gestion-des-notifications-locales">4.3.5 Gestion des notifications locales</h4>
+<p>Les notifications sont planifiées sans serveur, directement sur l'appareil :</p>
+<div class="codehilite"><pre><span></span><code><span class="kd">static</span><span class="w"> </span><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">schedule</span><span class="p">({</span>
+<span class="w">  </span><span class="kd">required</span><span class="w"> </span><span class="n">DateTime</span><span class="o">?</span><span class="w"> </span><span class="n">nextPeriodDate</span><span class="p">,</span>
+<span class="w">  </span><span class="kd">required</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">daysBefore</span><span class="p">,</span>
+<span class="w">  </span><span class="kd">required</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">hour</span><span class="p">,</span>
+<span class="w">  </span><span class="kd">required</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">minute</span><span class="p">,</span>
+<span class="w">  </span><span class="kd">required</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span><span class="p">,</span>
+<span class="w">  </span><span class="kd">required</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">discretMode</span><span class="p">,</span>
+<span class="p">})</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">_plugin</span><span class="p">.</span><span class="n">cancelAll</span><span class="p">();</span><span class="w"> </span><span class="c1">// Annule les anciennes planifications</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">enabled</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">nextPeriodDate</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">notifDay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nextPeriodDate</span><span class="p">.</span><span class="n">subtract</span><span class="p">(</span><span class="n">Duration</span><span class="p">(</span><span class="nl">days:</span><span class="w"> </span><span class="n">daysBefore</span><span class="p">));</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">scheduled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tz</span><span class="p">.</span><span class="n">TZDateTime</span><span class="p">(</span><span class="n">tz</span><span class="p">.</span><span class="n">local</span><span class="p">,</span>
+<span class="w">      </span><span class="n">notifDay</span><span class="p">.</span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="n">notifDay</span><span class="p">.</span><span class="n">month</span><span class="p">,</span><span class="w"> </span><span class="n">notifDay</span><span class="p">.</span><span class="n">day</span><span class="p">,</span><span class="w"> </span><span class="n">hour</span><span class="p">,</span><span class="w"> </span><span class="n">minute</span><span class="p">);</span>
+
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">scheduled</span><span class="p">.</span><span class="n">isBefore</span><span class="p">(</span><span class="n">tz</span><span class="p">.</span><span class="n">TZDateTime</span><span class="p">.</span><span class="n">now</span><span class="p">(</span><span class="n">tz</span><span class="p">.</span><span class="n">local</span><span class="p">)))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">discretMode</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">&#39;Rappel&#39;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;Tes règles arrivent bientôt&#39;</span><span class="p">;</span>
+<span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">body</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">discretMode</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">&#39;...&#39;</span>
+<span class="w">      </span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;Dans </span><span class="si">$</span><span class="n">daysBefore</span><span class="s1"> jour</span><span class="si">${</span><span class="n">daysBefore</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">&#39;s&#39;</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="si">}</span><span class="s1">. Prends soin de toi.&#39;</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">_plugin</span><span class="p">.</span><span class="n">zonedSchedule</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">body</span><span class="p">,</span><span class="w"> </span><span class="n">scheduled</span><span class="p">,</span><span class="w"> </span><span class="n">_kNotificationDetails</span><span class="p">,</span>
+<span class="w">      </span><span class="nl">androidScheduleMode:</span><span class="w"> </span><span class="n">AndroidScheduleMode</span><span class="p">.</span><span class="n">exactAllowWhileIdle</span><span class="p">,</span>
+<span class="w">      </span><span class="nl">uiLocalNotificationDateInterpretation:</span>
+<span class="w">          </span><span class="n">UILocalNotificationDateInterpretation</span><span class="p">.</span><span class="n">absoluteTime</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h4 id="436-gestion-des-roles-et-des-acces">4.3.6 Gestion des rôles et des accès</h4>
+<p>L'application gère un accès unique (mono-utilisatrice) avec un contrôle PIN optionnel. Le composant <code>PinGate</code> intercepte toute navigation si le PIN est activé :</p>
+<div class="codehilite"><pre><span></span><code><span class="kd">class</span><span class="w"> </span><span class="nc">_PinGateState</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">State</span><span class="o">&lt;</span><span class="n">PinGate</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">_unlocked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+
+<span class="w">  </span><span class="nd">@override</span>
+<span class="w">  </span><span class="n">Widget</span><span class="w"> </span><span class="n">build</span><span class="p">(</span><span class="n">BuildContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">watch</span><span class="o">&lt;</span><span class="n">CycleProvider</span><span class="o">&gt;</span><span class="p">().</span><span class="n">settings</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">settings</span><span class="p">.</span><span class="n">pinEnabled</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">settings</span><span class="p">.</span><span class="n">pin</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">_unlocked</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">PinLockScreen</span><span class="p">(</span>
+<span class="w">        </span><span class="nl">correctPin:</span><span class="w"> </span><span class="n">settings</span><span class="p">.</span><span class="n">pin</span><span class="o">!</span><span class="p">,</span>
+<span class="w">        </span><span class="nl">onUnlocked:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">setState</span><span class="p">(()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">_unlocked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span>
+<span class="w">      </span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">MainShell</span><span class="p">();</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="44-tests-et-validation">4.4 Tests et validation</h3>
+<h4 id="441-page-daccueil-et-connexion-splash-pin">4.4.1 Page d'accueil et connexion (Splash + PIN)</h4>
+<p>L'écran de démarrage présente une animation scale + fade de 1,2 seconde, suivie de l'écran PIN si activé, ou directement de l'accueil principal.</p>
+<p><strong>Comportements validés :</strong><br />
+- Animation splash correctement jouée au démarrage<br />
+- Redirection vers PinLockScreen si PIN activé dans les paramètres<br />
+- Accès direct à MainShell si PIN désactivé<br />
+- Animation shake déclenchée sur code incorrect<br />
+- Déverrouillage immédiat sur code correct</p>
+<h4 id="442-interface-principale-ecran-daccueil">4.4.2 Interface principale — Écran d'accueil</h4>
+<p><img alt="Écran d'accueil" src="assets/screenshots/screen_accueil.png" /></p>
+<p><strong>Comportements validés :</strong><br />
+- Affichage correct de la phase et du gradient correspondant<br />
+- Jauge circulaire proportionnelle au jour dans le cycle<br />
+- Bouton « Règles commencées » visible quand aucun cycle en cours<br />
+- Basculement vers « Règles terminées » quand cycle actif<br />
+- Mise à jour instantanée de toutes les tuiles après action</p>
+<h4 id="443-creation-et-gestion-des-entrees-de-cycle">4.4.3 Création et gestion des entrées de cycle</h4>
+<p><strong>Scénarios de test réalisés :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Scénario</th>
+<th>Action</th>
+<th>Résultat attendu</th>
+<th>Résultat obtenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC01</td>
+<td>Déclarer début des règles</td>
+<td>Entrée créée, UI mise à jour</td>
+<td>✅ OK</td>
+</tr>
+<tr>
+<td>TC02</td>
+<td>Déclarer fin des règles</td>
+<td><code>endDate</code> renseignée, cycle fermé</td>
+<td>✅ OK</td>
+</tr>
+<tr>
+<td>TC03</td>
+<td>Modifier la date de début</td>
+<td><code>startDate</code> mise à jour</td>
+<td>✅ OK</td>
+</tr>
+<tr>
+<td>TC04</td>
+<td>Annuler l'entrée en cours</td>
+<td>Entrée supprimée de Hive</td>
+<td>✅ OK</td>
+</tr>
+<tr>
+<td>TC05</td>
+<td>Prédiction après 1 cycle</td>
+<td>Date calculée (début + 28 j)</td>
+<td>✅ OK</td>
+</tr>
+<tr>
+<td>TC06</td>
+<td>Prédiction après 3 cycles</td>
+<td>Moyenne glissante correcte</td>
+<td>✅ OK</td>
+</tr>
+</tbody>
+</table>
+<h4 id="444-analyse-statique-du-code">4.4.4 Analyse statique du code</h4>
+<p>La commande <code>flutter analyze</code> a été exécutée sur l'ensemble du projet :</p>
+<div class="codehilite"><pre><span></span><code>$<span class="w"> </span>flutter<span class="w"> </span>analyze
+Analyzing<span class="w"> </span>guiss_mbaakh...
+No<span class="w"> </span>issues<span class="w"> </span>found!<span class="w"> </span><span class="o">(</span>ran<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="m">3</span>.2s<span class="o">)</span>
+</code></pre></div>
+
+<p><strong>Résultat : 0 erreur, 0 avertissement.</strong> Le code respecte l'intégralité des règles de lint Dart/Flutter définies dans <code>analysis_options.yaml</code>.</p>
+<h4 id="445-probleme-denvironnement-rencontre-et-resolu">4.4.5 Problème d'environnement rencontré et résolu</h4>
+<p>Lors du développement, un problème d'installation a été rencontré sur l'émulateur Android :</p>
+<p><strong>Erreur :</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="n">adb</span><span class="o">:</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="o">.../</span><span class="n">app</span><span class="o">-</span><span class="n">debug</span><span class="o">.</span><span class="na">apk</span><span class="o">:</span><span class="w"> </span><span class="n">Failure</span>
+<span class="o">[</span><span class="n">INSTALL_FAILED_INSUFFICIENT_STORAGE</span><span class="o">:</span><span class="w"> </span><span class="n">Failed</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="kd">override</span><span class="w"> </span><span class="n">installation</span><span class="w"> </span><span class="n">location</span><span class="o">]</span>
+</code></pre></div>
+
+<p><strong>Diagnostic :</strong> La partition <code>/data</code> de l'AVD était saturée (0 octets disponibles), constaté avec <code>adb shell df -h</code>. Il ne s'agissait pas d'un bug dans le code mais d'un manque d'espace disque sur l'émulateur.</p>
+<p><strong>Résolution appliquée :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Commande / Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Vérifier l'espace</td>
+<td><code>adb shell df -h</code></td>
+</tr>
+<tr>
+<td>2. Désinstaller l'APK</td>
+<td><code>adb uninstall com.flowcare.flowcare</code></td>
+</tr>
+<tr>
+<td>3. Wipe AVD</td>
+<td>Android Studio → AVD Manager → Wipe Data</td>
+</tr>
+<tr>
+<td>4. Relancer</td>
+<td><code>flutter run</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Résultat :</strong> L'application s'est installée et lancée correctement après la remise à zéro de l'AVD.</p>
+<hr />
+<h2 id="conclusion-et-perspectives">CONCLUSION ET PERSPECTIVES</h2>
+<h3 id="bilan-du-projet">Bilan du projet</h3>
+<p><strong>GUISS MBAAKH</strong> est une application mobile Flutter complète, fonctionnelle et rigoureusement architecturée, répondant pleinement à la problématique identifiée en introduction.</p>
+<p><strong>Récapitulatif des réalisations :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Réalisation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Architecture</strong></td>
+<td>Séparation stricte UI / Provider / Services / Modèles</td>
+</tr>
+<tr>
+<td><strong>Persistance</strong></td>
+<td>Hive local, binaire, sans réseau, sans configuration</td>
+</tr>
+<tr>
+<td><strong>Fonctionnalités</strong></td>
+<td>7 écrans, 40+ conseils, graphiques, calendrier interactif</td>
+</tr>
+<tr>
+<td><strong>UX</strong></td>
+<td>Material Design 3, thème adaptatif, animations soignées, palette par phase</td>
+</tr>
+<tr>
+<td><strong>Confidentialité</strong></td>
+<td>100 % local, PIN, mode discret — privacy by design</td>
+</tr>
+<tr>
+<td><strong>Maintenabilité</strong></td>
+<td>19 fichiers Dart · ~3 265 lignes · zéro couplage fort</td>
+</tr>
+<tr>
+<td><strong>Qualité du code</strong></td>
+<td><code>flutter analyze</code> sans erreur · lint strict respecté</td>
+</tr>
+<tr>
+<td><strong>Extensibilité</strong></td>
+<td>Coach IA, biométrie et i18n préparés dès v1.0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Métriques du projet :</strong></p>
+<table>
+<thead>
+<tr>
+<th>Indicateur</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fichiers Dart</td>
+<td>19</td>
+</tr>
+<tr>
+<td>Lignes de code</td>
+<td>~3 265</td>
+</tr>
+<tr>
+<td>Écrans</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Widgets réutilisables</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Services</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Dépendances</td>
+<td>14 packages</td>
+</tr>
+<tr>
+<td>Conseils intégrés</td>
+<td>40+</td>
+</tr>
+</tbody>
+</table>
+<h3 id="perspectives-devolution">Perspectives d'évolution</h3>
+<p><strong>Court terme (v1.1) :</strong><br />
+- Saisie du niveau de flux et des notes par cycle (modèle déjà prêt)<br />
+- Fenêtre de fertilité sur le calendrier<br />
+- Authentification biométrique (<code>local_auth</code> déjà intégré)</p>
+<p><strong>Moyen terme (v2.0) :</strong><br />
+- <strong>Coach IA</strong> : chat contextuel basé sur la phase du cycle (dépendances <code>http</code> et <code>flutter_markdown</code> déjà intégrées)<br />
+- Export des données en CSV/PDF<br />
+- Graphiques d'humeur et de symptômes</p>
+<p><strong>Long terme :</strong><br />
+- Internationalisation (wolof, arabe, anglais) — base i18n déjà posée<br />
+- Widget écran d'accueil Android<br />
+- Suivi de la température basale</p>
+<p>L'application constitue une base solide pour évoluer vers un outil complet de santé féminine à fort impact social pour les femmes d'Afrique de l'Ouest.</p>
+<hr />
+<p><em>Rapport rédigé le 4 juin 2026</em><br />
+<em>Application GUISS MBAAKH — v1.0.0+1</em><br />
+<em>Masters SI/SR — Développement Mobile</em></p>
+</body>
+</html>
