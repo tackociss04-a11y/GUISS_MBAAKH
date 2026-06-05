@@ -714,16 +714,25 @@ class _ConseilsScreenState extends State<ConseilsScreen> {
                         ),
                       ),
                       const SizedBox(width: 12),
+                      const Text(
+                        'Phases du cycle',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
                           child: Row(
                             children: List.generate(4, (i) {
                               final labels = [
-                                'Menstruelle',
-                                'Folliculaire',
+                                'Phase menstruelle',
+                                'Phase folliculaire',
                                 'Ovulation',
-                                'Lutéale',
+                                'Phase lutéale',
                               ];
                               return Padding(
                                 padding: const EdgeInsets.only(right: 8),

@@ -15,31 +15,84 @@ class StatsScreen extends StatelessWidget {
         final cycles = provider.cycles;
         final avgCycle = provider.avgCycleLength;
         return Scaffold(
-          appBar: AppBar(title: const Text('Statistiques')),
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _summaryCards(context, cycles, avgCycle),
-                const SizedBox(height: 20),
-                if (cycles.length >= 2) ...[
-                  _sectionTitle(context, 'Durée des cycles (jours)'),
-                  const SizedBox(height: 8),
-                  _cycleBarChart(cycles.take(6).toList().reversed.toList()),
-                  const SizedBox(height: 20),
-                ],
-                if (cycles.isEmpty)
-                  _emptyState(context),
-              ],
-            ),
+          body: Column(
+            children: [
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.fromLTRB(
+                  24,
+                  MediaQuery.of(context).padding.top + 16,
+                  24,
+                  20,
+                ),
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [Color(0xFFE8527A), Color(0xFFB52060)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+                  borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(32),
+                    bottomRight: Radius.circular(32),
+                  ),
+                ),
+                child: const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Statistiques',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 26,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.5,
+                      ),
+                    ),
+                    SizedBox(height: 6),
+                    Text(
+                      'Suivi synthétique de ton cycle et de ses tendances.',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _summaryCards(context, cycles, avgCycle),
+                      const SizedBox(height: 20),
+                      if (cycles.length >= 2) ...[
+                        _sectionTitle(context, 'Durée des cycles (jours)'),
+                        const SizedBox(height: 8),
+                        _cycleBarChart(
+                          cycles.take(6).toList().reversed.toList(),
+                        ),
+                        const SizedBox(height: 20),
+                      ],
+                      if (cycles.isEmpty) _emptyState(context),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         );
       },
     );
   }
 
-  Widget _summaryCards(BuildContext context, List<CycleEntry> cycles, int avgCycle) {
+  Widget _summaryCards(
+    BuildContext context,
+    List<CycleEntry> cycles,
+    int avgCycle,
+  ) {
     int avgPeriod = 5;
     if (cycles.isNotEmpty) {
       final withEnd = cycles.where((c) => c.endDate != null).toList();
@@ -53,20 +106,40 @@ class StatsScreen extends StatelessWidget {
 
     return Row(
       children: [
-        _statCard(context, 'Cycles\nenregistrés', '${cycles.length}',
-            Icons.repeat, AppColors.secondary),
+        _statCard(
+          context,
+          'Cycles\nenregistrés',
+          '${cycles.length}',
+          Icons.repeat,
+          AppColors.secondary,
+        ),
         const SizedBox(width: 12),
-        _statCard(context, 'Durée moy.\ncycle', '$avgCycle j',
-            Icons.loop, AppColors.primary),
+        _statCard(
+          context,
+          'Durée moy.\ncycle',
+          '$avgCycle j',
+          Icons.loop,
+          AppColors.primary,
+        ),
         const SizedBox(width: 12),
-        _statCard(context, 'Durée moy.\nrègles', '$avgPeriod j',
-            Icons.water_drop, AppColors.alert),
+        _statCard(
+          context,
+          'Durée moy.\nrègles',
+          '$avgPeriod j',
+          Icons.water_drop,
+          AppColors.alert,
+        ),
       ],
     );
   }
 
-  Widget _statCard(BuildContext context, String label, String value,
-      IconData icon, Color color) {
+  Widget _statCard(
+    BuildContext context,
+    String label,
+    String value,
+    IconData icon,
+    Color color,
+  ) {
     return Expanded(
       child: Card(
         child: Padding(
@@ -75,13 +148,20 @@ class StatsScreen extends StatelessWidget {
             children: [
               Icon(icon, color: color, size: 24),
               const SizedBox(height: 8),
-              Text(value,
-                  style: TextStyle(
-                      fontSize: 22, fontWeight: FontWeight.bold, color: color)),
+              Text(
+                value,
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: color,
+                ),
+              ),
               const SizedBox(height: 4),
-              Text(label,
-                  style: const TextStyle(fontSize: 11, color: AppColors.neutral),
-                  textAlign: TextAlign.center),
+              Text(
+                label,
+                style: const TextStyle(fontSize: 11, color: AppColors.neutral),
+                textAlign: TextAlign.center,
+              ),
             ],
           ),
         ),
@@ -90,11 +170,12 @@ class StatsScreen extends StatelessWidget {
   }
 
   Widget _sectionTitle(BuildContext context, String title) {
-    return Text(title,
-        style: Theme.of(context)
-            .textTheme
-            .titleMedium
-            ?.copyWith(color: AppColors.primary));
+    return Text(
+      title,
+      style: Theme.of(
+        context,
+      ).textTheme.titleMedium?.copyWith(color: AppColors.primary),
+    );
   }
 
   Widget _cycleBarChart(List<CycleEntry> cycles) {
@@ -135,8 +216,10 @@ class StatsScreen extends StatelessWidget {
                   sideTitles: SideTitles(
                     showTitles: true,
                     reservedSize: 30,
-                    getTitlesWidget: (v, m) =>
-                        Text('${v.toInt()}', style: const TextStyle(fontSize: 10)),
+                    getTitlesWidget: (v, m) => Text(
+                      '${v.toInt()}',
+                      style: const TextStyle(fontSize: 10),
+                    ),
                   ),
                 ),
                 bottomTitles: AxisTitles(
@@ -148,10 +231,12 @@ class StatsScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                rightTitles:
-                    const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                topTitles:
-                    const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                rightTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
+                topTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
               ),
               gridData: const FlGridData(show: true),
               borderData: FlBorderData(show: false),
@@ -171,10 +256,9 @@ class StatsScreen extends StatelessWidget {
           const SizedBox(height: 16),
           Text(
             'Pas encore de données',
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium
-                ?.copyWith(color: AppColors.neutral),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(color: AppColors.neutral),
           ),
           const SizedBox(height: 8),
           const Text(

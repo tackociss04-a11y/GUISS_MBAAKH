@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
+import '../models/cycle_entry.dart';
 import '../providers/cycle_provider.dart';
 import '../theme/app_theme.dart';
 
@@ -96,6 +97,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
                               if (provider.isPeriodDay(day)) {
                                 return _dayCell(day, AppColors.primary);
                               }
+                              if (_isUpcomingPeriodDay(provider, day)) {
+                                return _dayCell(day, const Color(0xFFE53935));
+                              }
                               if (provider.isOvulationDay(day)) {
                                 return _dayCell(day, AppColors.secondary);
                               }
@@ -158,13 +162,14 @@ class _CalendarScreenState extends State<CalendarScreen> {
   Widget _legend() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 24,
+        runSpacing: 8,
         children: [
           _legendItem(AppColors.primary, 'Règles'),
-          const SizedBox(width: 24),
+          _legendItem(const Color(0xFFE53935), 'Règles à venir'),
           _legendItem(AppColors.secondary, 'Ovulation'),
-          const SizedBox(width: 24),
           _legendItem(AppColors.neutral, 'Neutre'),
         ],
       ),
@@ -190,6 +195,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
 
   Widget _selectedDayInfo(BuildContext context, CycleProvider provider) {
     final isPeriod = provider.isPeriodDay(_selectedDay!);
+    final isUpcomingPeriod = _isUpcomingPeriodDay(provider, _selectedDay!);
     final isOv = provider.isOvulationDay(_selectedDay!);
 
     return Padding(
@@ -221,11 +227,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 Row(
                   children: [
                     if (isPeriod) _badge('Règles', AppColors.primary),
+                    if (!isPeriod && isUpcomingPeriod)
+                      _badge('Règles à venir', const Color(0xFFE53935)),
                     if (isOv) ...[
                       if (isPeriod) const SizedBox(width: 8),
                       _badge('Ovulation', AppColors.secondary),
                     ],
-                    if (!isPeriod && !isOv)
+                    if (!isPeriod && !isUpcomingPeriod && !isOv)
                       _badge('Jour neutre', AppColors.neutral),
                   ],
                 ),
@@ -254,5 +262,28 @@ class _CalendarScreenState extends State<CalendarScreen> {
         ),
       ),
     );
+  }
+
+  bool _isUpcomingPeriodDay(CycleProvider provider, DateTime day) {
+    final nextPeriodDate = provider.nextPeriodDate;
+    if (nextPeriodDate == null) return false;
+
+    final start = DateTime(
+      nextPeriodDate.year,
+      nextPeriodDate.month,
+      nextPeriodDate.day,
+    );
+    final periodLength = _averagePeriodLength(provider.cycles);
+    final end = start.add(Duration(days: periodLength - 1));
+    final currentDay = DateTime(day.year, day.month, day.day);
+
+    return !currentDay.isBefore(start) && !currentDay.isAfter(end);
+  }
+
+  int _averagePeriodLength(List<CycleEntry> cycles) {
+    final withEnd = cycles.where((c) => c.endDate != null).toList();
+    if (withEnd.isEmpty) return 5;
+    final total = withEnd.fold<int>(0, (sum, c) => sum + (c.duration() ?? 5));
+    return (total / withEnd.length).round();
   }
 }
